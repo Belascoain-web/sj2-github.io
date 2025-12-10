@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Página con Video Background</title>
+
+   <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" />
+  <!-- GLightbox -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/glightbox/dist/css/glightbox.min.css">
+<!-- Bootstrap Icons (opcional: para los íconos del modal) -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+  <style>
+
+    body {
+    margin: 0;
+      font-family: "Archivo Black", sans-serif;
+      font-weight: 400;
+      font-style: normal;
+  }
+    /* ============================
+         VIDEO DE BACKGROUND
+    ============================ */
+    .video-bg {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      overflow: hidden;
+      z-index: -2;
+    }
+
+    .video-bg video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .video-bg::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55); /* oscurece el fondo */
+      z-index: -1;
+    }
+
+  /* Navbar inicial transparente */
+/* NAVBAR INICIAL */
+
+/* HAMBURGUESA AZUL CLARITO */
+.navbar-toggler-icon {
+  filter: invert(53%) sepia(91%) saturate(500%) hue-rotate(180deg) brightness(120%) contrast(90%);
+}
+
+
+#mainNav {
+  background: transparent !important;
+  transition: all 0.4s ease;
+  padding: 15px 0;
+}
+
+/* Texto blanco al inicio */
+#mainNav .navbar-brand,
+#mainNav .nav-link {
+  color: #fff !important;
+  transition: color 0.4s ease;
+}
+
+
+/* Texto negro cuando baja */
+.nav-scrolled .navbar-brand,
+.nav-scrolled .nav-link {
+  color: #000 !important;
+}
+
+
+ 
+    /* Hace que el texto tenga un fondo semitransparente legible */
+    .section-bg {
+      background: rgba(0, 0, 0, 0.45);
+      backdrop-filter: blur(4px);
+      border-radius: 12px;
+      padding: 30px;
+    }
+
+    /* Typewriter grande */
+    .typewriter-trabajos {
+      font-size: 2.2rem;
+      font-weight: bold;
+      color: #fff;
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      border-right: 3px solid #00ff99;
+      width: 0;
+      animation: typing 3s steps(30) forwards, blink .7s infinite step-end alternate;
+    }
+
+    @keyframes typing {
+      from { width: 0; }
+      to { width: 100%; }
+    }
+
+    @keyframes blink {
+      50% { border-color: transparent; }
+    }
+
+    .gallery-carousel {
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.gallery-carousel img {
+  width: 100%;
+  height: 240px;
+  object-fit: cover;
+  border-radius: 20px;
+  transition: transform .25s ease;
+  cursor: pointer;
+}
+
+/* Hover suave */
+.gallery-carousel img:hover {
+  transform: scale(1.04);
+}
+
+/* Responsivo */
+@media (max-width: 768px) {
+  .gallery-carousel img {
+    height: 180px;
+  }
+}
+
+    /* ============================
+             PRESUPUESTO
+    ============================ */
+    .btn-modern-green {
+  background: linear-gradient(135deg, #00c853, #009e42);
+  color: #fff;
+  font-weight: 600;
+  border-radius: 50px;
+  font-size: 1.1rem;
+  box-shadow: 0 5px 15px rgba(0, 200, 83, 0.4);
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.btn-modern-green:hover {
+  transform: translateY(-3px) scale(1.03);
+  box-shadow: 0 8px 20px rgba(0, 200, 83, 0.55);
+  color: #fff;
+}
+
+.btn-modern-green:active {
+  transform: scale(0.97);
+}
+
+.card-link {
+  text-decoration: none;
+  color: inherit;
+}
+
+.card-link .card {
+  transition: transform .2s ease, box-shadow .2s ease;
+  cursor: pointer;
+}
+
+.card-link .card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+}
+
+
+
+   
+
+
+/* Fondo difuminado */
+.modal.fade .modal-dialog {
+  transition: transform 0.3s ease-out;
+}
+
+.modal-content.modal-custom {
+  border-radius: 20px;
+  padding: 20px 15px;
+  background: #ffffffee;
+  backdrop-filter: blur(10px);
+  border: none;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.25);
+}
+
+/* Botón WhatsApp */
+.btn-whatsapp {
+  background: #25D366;
+  color: #fff;
+  font-size: 1.1rem;
+  border-radius: 12px;
+  font-weight: 600;
+  transition: 0.3s ease;
+}
+
+.btn-whatsapp:hover {
+  background: #1ebe5a;
+  color: #fff;
+  transform: translateY(-3px);
+}
+
+/* Botón Llamar */
+.btn-phone {
+  background: #007bff;
+  color: #fff;
+  font-size: 1.1rem;
+  border-radius: 12px;
+  font-weight: 600;
+  transition: 0.3s ease;
+}
+
+.btn-phone:hover {
+  background: #0069d9;
+  color: #fff;
+  transform: translateY(-3px);
+}
+
+    .carousel-img {
+  border-radius: 30px;
+  max-height: 450px;         /* opcional: ajustá la altura */
+  object-fit: cover;
+}
+
+
+ /* FOOTER */
+    footer {
+      background: rgba(0,0,0,0.9);
+      color: white;
+      text-align: center;
+      padding: 20px;
+      margin-top: 60px;
+    }
+
+  </style>
+  
+</head>
+
+<body>
+
+  <!-- VIDEO DE FONDO -->
+  <div class="video-bg">
+    <video autoplay muted loop playsinline>
+      <source src="Video-de-lluvia.mp4" type="video/mp4">
+    </video>
+  </div>
+
+  <!-- NAVBAR -->
+ <nav id="mainNav" class="navbar navbar-expand-lg fixed-top navbar-light">
+  <div class="container">
+     <a class="navbar-brand" href="index.html">
+      <img src="logo.png" alt="ShinraTattoo" class="responsive-img">
+     </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+      <ul class="navbar-nav">
+        <li class="nav-item"><a class="nav-link text-white" href="index.html">Inicio</a></li>
+        <li class="nav-item"><a class="nav-link text-white" href="#">Servicios</a></li>
+     <li class="nav-item">
+  <a class="nav-link" href="#" data-bs-toggle="modal" data-bs-target="#presupuestoModal">
+    Contacto
+  </a>
+</li>
+
+      </ul>
+    </div>
+  </div>
+</nav>
+
+
+  
+
+  
+
+ <!-- 🔹 CONTENIDO -->
+  <div class="container text-white mt-5 pt-5">
+
+    <div class="section-bg text-center mt-5">
+      <p class="typewriter-trabajos" style="font-size: 18px;">
+        +xxx techos realizados <br>
+        +xx años protegiendo tu techo
+      </p>
+    </div>
+    
+
+  <div class="container mt-5 pt-3">
+
+  <div class="row g-4">
+
+   <div class="container mt-5 pt-3">
+  <div class="row g-4 justify-content-center">
+
+    <!-- CARRUSEL 1 -->
+    <div class="col-6 col-lg-4">
+      <div id="c1" class="carousel slide gallery-carousel" data-bs-ride="carousel">
+        <div class="carousel-inner">
+          
+          <div class="carousel-item active">
+            <a href="db1.jpg" class="glightbox">
+              <img src="db1.jpg">
+            </a>
+          </div>
+
+          <div class="carousel-item">
+            <a href="db2.jpg" class="glightbox">
+              <img src="db2.jpg">
+            </a>
+          </div>
+
+          <div class="carousel-item">
+            <a href="db3.jpg" class="glightbox">
+              <img src="db3.jpg">
+            </a>
+          </div>
+
+          <div class="carousel-item">
+            <a href="db4.jpg" class="glightbox">
+              <img src="db4.jpg">
+            </a>
+          </div>
+
+          <div class="carousel-item">
+            <a href="db5.jpg" class="glightbox">
+              <img src="db5.jpg">
+            </a>
+          </div>
+
+          <div class="carousel-item">
+            <a href="db6.jpg" class="glightbox">
+              <img src="db6.jpg">
+            </a>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- CARRUSEL 2 -->
+    <div class="col-6 col-lg-4">
+      <div id="c2" class="carousel slide gallery-carousel" data-bs-ride="carousel">
+        <div class="carousel-inner">
+
+          <div class="carousel-item active">
+            <a href="bn2.jpg" class="glightbox">
+              <img src="bn2.jpg">
+            </a>
+          </div>
+
+          <div class="carousel-item">
+            <a href="bn3.jpg" class="glightbox">
+              <img src="bn3.jpg">
+            </a>
+          </div>
+
+          <div class="carousel-item">
+            <a href="bn4.jpg" class="glightbox">
+              <img src="bn4.jpg">
+            </a>
+          </div>
+
+          <div class="carousel-item">
+            <a href="bn5.jpg" class="glightbox">
+              <img src="bn5.jpg">
+            </a>
+          </div>
+
+         
+
+        </div>
+      </div>
+    </div>
+
+    <!-- CARRUSEL 3 -->
+    <div class="col-6 col-lg-4">
+      <div id="c3" class="carousel slide gallery-carousel" data-bs-ride="carousel">
+        <div class="carousel-inner">
+
+          <div class="carousel-item active">
+            <a href="ru1.jpg" class="glightbox">
+              <img src="ru1.jpg">
+            </a>
+          </div>
+
+          <div class="carousel-item">
+            <a href="r2.jpg" class="glightbox">
+              <img src="r2.jpg">
+            </a>
+          </div>
+
+          <div class="carousel-item">
+            <a href="r3.jpg" class="glightbox">
+              <img src="r3.jpg">
+            </a>
+          </div>
+
+          <div class="carousel-item">
+            <a href="r4.jpg" class="glightbox">
+              <img src="r4.jpg">
+            </a>
+          </div>
+
+         
+
+        </div>
+      </div>
+    </div>
+
+     <!-- CARRUSEL 4 -->
+    <div class="col-6 col-lg-4">
+      <div id="c3" class="carousel slide gallery-carousel" data-bs-ride="carousel">
+        <div class="carousel-inner">
+
+          <div class="carousel-item active">
+            <a href="br11.jpg" class="glightbox">
+              <img src="br11.jpg">
+            </a>
+          </div>
+
+          <div class="carousel-item">
+            <a href="br22.jpg" class="glightbox">
+              <img src="br22.jpg">
+            </a>
+          </div>
+
+         
+
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+    </div>
+        </div>  
+      </div>
+
+
+<div class="text-center mt-4">
+  <a href="#" 
+     class="btn btn-modern-green px-4 py-3 mx-auto" 
+     data-bs-toggle="modal" 
+     data-bs-target="#presupuestoModal">
+    Solicitar presupuesto
+  </a>
+</div>
+
+  <!-- FOOTER -->
+  <footer>
+    SJ Impermebilizaciones <br>
+    © 2025 - Todos los derechos reservados
+  </footer>
+  
+ <!-- MODAL -->
+<div class="modal fade" id="presupuestoModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content modal-custom">
+
+      <div class="modal-header border-0">
+        <h5 class="modal-title fw-bold">Contactanos</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+
+      <div class="modal-body text-center">
+
+        <p class="mb-4">Elegí cómo querés comunicarte:</p>
+
+        <a href="https://wa.me/5492646706685" 
+           target="_blank" 
+           class="btn btn-whatsapp w-100 mb-3 py-3 d-flex align-items-center justify-content-center gap-2">
+          <i class="bi bi-whatsapp" style="font-size:1.4rem;"></i>
+          WhatsApp
+        </a>
+
+        <a href="tel:+5492646706685" 
+           class="btn btn-phone w-100 py-3 d-flex align-items-center justify-content-center gap-2">
+          <i class="bi bi-telephone-fill" style="font-size:1.2rem;"></i>
+          Llamar
+        </a>
+
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
+ <!-- Bootstrap JS (incluye Popper) - necesario para modals -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- GLightbox JS -->
+<script src="https://cdn.jsdelivr.net/npm/glightbox/dist/js/glightbox.min.js"></script>
+
+<!-- Inicialización de GLightbox (ahora que el script ya está cargado) -->
+<script>
+  const lightbox = GLightbox({
+    touchNavigation: true,
+    loop: true,
+    zoomable: true
+  });
+</script>
+
+</body>
+</html>
